@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriviaBlitz — MLH Hack Week 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Screens -->
+  <div id="app">
+
+    <!-- Setup Screen -->
+    <div id="screen-setup" class="screen active">
+      <div class="card setup-card">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>TriviaBlitz</h1>
+          <p class="tagline">Test your knowledge. Race the clock.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="category-select">Category</label>
+          <div class="select-wrapper">
+            <select id="category-select">
+              <option value="0">🌍 Any Category</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Difficulty</label>
+          <div class="difficulty-pills">
+            <button class="pill" data-difficulty="easy">Easy</button>
+            <button class="pill active" data-difficulty="medium">Medium</button>
+            <button class="pill" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn-primary">
+          <span>Start Game</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <p class="powered-by">Powered by <strong>Open Trivia Database</strong></p>
+      </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>Loading questions…</p>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <div class="stat-chip">
+          <span class="stat-label">Score</span>
+          <span id="score-display" class="stat-value">0</span>
+        </div>
+        <div class="progress-info">
+          <span id="q-counter">1 / 10</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">Streak</span>
+          <span id="streak-display" class="stat-value">0🔥</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-track">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="card quiz-card" id="quiz-card">
+        <div class="question-meta">
+          <span id="q-category" class="badge"></span>
+          <span id="q-difficulty" class="badge difficulty-badge"></span>
+        </div>
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="answers-grid" class="answers-grid"></div>
+      </div>
+
+      <div class="timer-section">
+        <div class="timer-bar-track">
+          <div id="timer-bar" class="timer-bar-fill"></div>
+        </div>
+        <span id="timer-display" class="timer-number">15</span>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="screen-result" class="screen">
+      <canvas id="confetti-canvas"></canvas>
+      <div class="card result-card">
+        <div id="result-emoji" class="result-emoji"></div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+
+        <div class="score-ring-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="ring-bg" />
+            <circle id="ring-progress" cx="60" cy="60" r="52" class="ring-fill" />
+          </svg>
+          <div class="score-ring-text">
+            <span id="final-score-num" class="final-score">0</span>
+            <span class="final-score-total">/ 10</span>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-box-val" id="res-correct">0</span>
+            <span class="stat-box-lbl">Correct</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-val" id="res-wrong">0</span>
+            <span class="stat-box-lbl">Wrong</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-val" id="res-streak">0</span>
+            <span class="stat-box-lbl">Best Streak</span>
+          </div>
+        </div>
+
+        <div class="result-btns">
+          <button id="play-again-btn" class="btn-primary">
+            <span>Play Again</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          </button>
+          <button id="change-settings-btn" class="btn-secondary">Change Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
